@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+
+# Advent of Code persoonlijke puzzelinput
+input.txt
