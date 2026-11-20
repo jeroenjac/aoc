@@ -1,6 +1,7 @@
 .venv/
 __pycache__/
 *.pyc
+**.DS_Store
 
 # Advent of Code persoonlijke puzzelinput
 input.txt
