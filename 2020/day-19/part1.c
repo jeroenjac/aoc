@@ -59,46 +59,46 @@ void loadexample(rule *rules)
 {
 	rules[7].expr = NULL;
 	rules[7].r1a = &rules[8];		//experiment
-	
+
 	rules[8].expr = NULL;
 	rules[8].r1a = &rules[4];		//experiment
-	
+
 	rules[0].expr = NULL;
 	rules[0].r1a = &rules[6];
 	rules[0].r1b = &rules[5];
 	rules[0].r2a = NULL;
 	rules[0].r2a = NULL;
-	
+
 	rules[6].expr = NULL;
 	rules[6].r1a = &rules[7];		//adjusted
 	rules[6].r1b = &rules[1];
 	rules[6].r2a = NULL;
 	rules[6].r2a = NULL;
-	
+
 	rules[1].expr = NULL;
 	rules[1].r1a = &rules[2];
 	rules[1].r1b = &rules[3];
 	rules[1].r2a = &rules[3];
 	rules[1].r2a = &rules[2];
-	
+
 	rules[2].expr = NULL;
 	rules[2].r1a = &rules[4];
 	rules[2].r1b = &rules[4];
 	rules[2].r2a = &rules[5];
 	rules[2].r2a = &rules[5];
-	
+
 	rules[3].expr = NULL;
 	rules[3].r1a = &rules[4];
 	rules[3].r1b = &rules[5];
 	rules[3].r2a = &rules[5];
 	rules[3].r2a = &rules[4];
-	
+
 	rules[4].expr = strdup("a");
 	rules[4].r1a = NULL;
 	rules[4].r1b = NULL;
 	rules[4].r2a = NULL;
 	rules[4].r2a = NULL;;
-	
+
 	rules[5].expr = strdup("b");
 	rules[5].r1a = NULL;
 	rules[5].r1b = NULL;

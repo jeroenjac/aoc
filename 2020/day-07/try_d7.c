@@ -43,7 +43,7 @@ int		main(void)
 	int		parts;
 	int		*ptparts;
 	ptparts = &parts;
-	
+
 	lines = getnumberoflines(file, ptparts);
 
 	//Checks tbd
@@ -62,7 +62,7 @@ int		main(void)
 	colorlines = calloc(lines, sizeof(color));
 	if (colorlines == NULL)
 		printf("Allocation for data array failed");
-	
+
 	colchains = (tcs ***)calloc(lines, sizeof(tcs));
 	if (colchains == NULL)
 		printf("Allocation for data array failed");
@@ -70,7 +70,7 @@ int		main(void)
 	//Step 3: Reading file per MAXBUF chars
 	printf("Start reading input...\n");
 	storedata(file, lines, colorlines, colchains);
-	
+
 	printf("= CHECKS EXTRA ===============================================\n");
 	int	i = 0, j = 0;
 	int	db = 0;
@@ -91,7 +91,7 @@ int		main(void)
 
 	printf("= PRINT TEST DATA ============================================\n");
 	int	lastprint = 9;
-	
+
 	//Validate if reading data is succes
 	i = 0;
 	while (i <= lastprint)
@@ -117,7 +117,7 @@ int		main(void)
 	}
 /*
 	printf("Answer part 1 = %li\n", num_q_min1x_yes);
-	
+
 	printf("= PT2 ANALYSIS ===============================================\n");
 	//Calc number of questions all "y", per group
 	long	num_q_all_yes = 0;
@@ -132,7 +132,7 @@ int		main(void)
 		}
 		i++;
 	}
-	
+
 	printf("Answer part 2 = %li\n", num_q_all_yes);
 */
 	printf("= END =======================================================\n");
@@ -158,15 +158,15 @@ int		containshinygold(color *checkcolor)
 int		getnumberoflines(char *file, int *ptparts)
 {
 	FILE	*in_file = fopen(file, "r");
-	
+
 	if (in_file == NULL)
 		printf("File read failed\n");
-	
+
 	char	line[MAXBUF];
 	char	*lpt;
 	int		lines = 0;
 	int		ppfiles = 0;
-	
+
 	while (fgets(line, sizeof(line), in_file) != NULL)
 	{
 		lines++;
@@ -194,7 +194,7 @@ void		storedata(char *file, int lines, struct ds *dat, struct cs ***colchains)
 	in_file = fopen(file, "r");
 	if (in_file == NULL)
 		printf("File read failed\n");
-	
+
 	i = 0;
 	while (fgets(line, MAXBUF, in_file) != NULL)
 	{

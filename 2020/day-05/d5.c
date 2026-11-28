@@ -37,7 +37,7 @@ int		main(void)
 	int		ppfiles;
 	int		*ppnumpt;
 	ppnumpt = &ppfiles;
-	
+
 	lines = getnumberoflines(file, ppnumpt);
 
 	printf("Number of lines: %i\n", lines);
@@ -52,7 +52,7 @@ int		main(void)
 	ap = calloc(lines, sizeof(pass));
 	if (ap == NULL)
 		printf("Allocation for data array failed");
-	
+
 	//Step 3: Reading file per MAXBUF chars
 	printf("start reading input\n");
 	storedata(file, lines, ap);
@@ -89,7 +89,7 @@ int		main(void)
 
 	//Fina my seat, multiply row num * 8 and add col pos.
 	char	plane[128][8];
-	
+
 	fillplane(plane);
 	//Mark all occ seats with "X".
 	i = 0;
@@ -108,10 +108,10 @@ int		main(void)
 int		getnumberoflines(char *file, int *ppnumpt)
 {
 	FILE	*in_file = fopen(file, "r");
-	
+
 	if (in_file == NULL)
 		printf("File read failed\n");
-	
+
 	char	line[MAXBUF];
 	int		lines = 0;
 	int		ppfiles = 1;
@@ -133,13 +133,13 @@ void		storedata(char *file, int lines, pass *ap)
 	FILE	*in_file;
 	char	line[MAXBUF];
 	int		i, j;
-	
+
 	char	*pt;
 
 	in_file = fopen(file, "r");
 	if (in_file == NULL)
 		printf("File read failed\n");
-	
+
 	i = 0;
 	j = 0;
 	while (fgets(line, MAXBUF, in_file) != NULL)

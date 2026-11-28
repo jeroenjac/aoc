@@ -38,7 +38,7 @@ int		main(int argc, char **argv)
 	int		nrules = 20;
 	int		ntickets = 269 - 25;
 	ticket	*tics;
-	
+
 	printf("= GET DATA ===================\n");
 	filename = (argc == 1) ? strdup("input.txt") : argv[1];
 	set = calloc(nrules, sizeof(*set));
@@ -50,8 +50,8 @@ int		main(int argc, char **argv)
 
 	readrules(filename, set, 0, nrules - 1);
 	readtickets(filename, tics, 25, 268);
-	
-	
+
+
 	printf("= TEST PRINT =================\n");
 	printrules(set, 5);
 	printtickets(tics[1], 1, nrules);
@@ -63,7 +63,7 @@ int		main(int argc, char **argv)
 
 	errorrate = check_all_tickets(tics, set, nrules, ntickets);
 	printf("part1: error rate = %i\n", errorrate);
-	
+
 	return (0);
 }
 
@@ -119,7 +119,7 @@ int		check_val_rule(int value, rule check)
 		return (1);
 	if (value >= check.min2 && value <= check.max2)
 		return (1);
-	return (0);	
+	return (0);
 }
 
 void	readtickets(char *fn, ticket *tics, int startline, int endline)

@@ -18,7 +18,7 @@
 #include <math.h>
 
 #define	MAXBUF 30
- 
+
 typedef struct	ds
 {
 	char	str[MAXBUF];
@@ -63,13 +63,13 @@ int		main(int argc, char **argv)
 	data = calloc(lines, sizeof(step));
 	if (data == NULL)
 		printf("Allocation for data array failed");
-		
+
 	printf("Start reading input...\n");
 	data[0].dir = 90;
 	data[0].x = 0;
 	data[0].y = 0;
 	getdata(file, lines, data + 1);
-	
+
 	printf("= CHECKS EXTRA ===============================================\n");
 	printf("= PRINT TEST DATA ============================================\n");
 	int	lastprint = 5;
@@ -77,7 +77,7 @@ int		main(int argc, char **argv)
 
 	if (argc > 2)
 		lastprint = atoi(argv[2]);
-	
+
 	while (i < lastprint)
 	{
 		printf("inst %i = \"%-4s\": head = %-3i dir = %-3i. NewPos = (%i, %i)\n", i, data[i].str, \
@@ -92,17 +92,17 @@ int		main(int argc, char **argv)
 
 	a1 += (fin_x > 0) ? fin_x : -fin_x;
 	a1 += (fin_y > 0) ? fin_y : -fin_y;
-	
+
 	printf("Answer part 1 = %i\n", a1);
 
 	//1991 is too high
 	//1975 is too high
 	//631 is too high
 	//441 is correct
-		
+
 	printf("= PT2 ANALYSIS ===============================================\n");
 	int		a2 = 0;
-	
+
 	step *data2;
 	data2 = calloc(lines, sizeof(step));
 	if (data2 == NULL)
@@ -112,7 +112,7 @@ int		main(int argc, char **argv)
 	data2[0].wpx = 10;
 	data2[0].wpy = 1;
 	getdata(file, lines, data2 + 1);
-	
+
 	printf("= PRINT TEST DATA (PT2) ======================================\n");
 	i = 0;
 	while (i < lastprint)
@@ -121,13 +121,13 @@ int		main(int argc, char **argv)
 		data2[i].dir, data2[i].legdir, data2[i].x, data2[i].y);
 		i++;
 	}
-	
+
 	fin_x = data[lines].x;
 	fin_y = data[lines].y;
 	a2 += (fin_x > 0) ? fin_x : -fin_x;
 	a2 += (fin_y > 0) ? fin_y : -fin_y;
 	printf("Answer part 2 = %i\n", a2);
-	
+
 	//Freeing data
 	free(data);
 	free(data2);
@@ -144,10 +144,10 @@ int		main(int argc, char **argv)
 int		getmeta(char *file, int *ptmaxline)
 {
 	FILE	*in_file = fopen(file, "r");
-	
+
 	if (in_file == NULL)
 		printf("File read failed\n");
-	
+
 	char	line[MAXBUF];
 	char	*lpt;
 	int		lines = 0;
@@ -176,14 +176,14 @@ void	calc_position(step *legs, int legnum)
 	int	*y_new = &legs[legnum].y;
 	int	steps = legs[legnum].val;
 	int	dir = legs[legnum].legdir;
-	
+
 	*x_new = x_old;
 	*y_new = y_old;
-	
+
 	if (dir % 180 == 0)
 		*y_new += (dir == 0) ? steps : -steps;
 	else
-		*x_new += (dir == 90) ? steps : -steps;	
+		*x_new += (dir == 90) ? steps : -steps;
 }
 
 // To do
@@ -199,9 +199,9 @@ void		getdata(char *file, int lines, struct ds *dat)
 	in_file = fopen(file, "r");
 	if (in_file == NULL)
 		printf("File read failed\n");
-	
+
 	while (line < lines && fgets(str, MAXBUF, in_file) != NULL)
-	{	
+	{
 		turn = 0;
 		//printf("reading: %s", str);
 		strncpy(dat[line].str, str, strchr(str, '\n') - str);

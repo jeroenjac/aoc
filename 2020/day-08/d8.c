@@ -6,7 +6,7 @@
 #include <math.h>
 
 #define	MAXBUF 20
- 
+
 typedef struct	ds
 {
 	char	str[MAXBUF];		//Need to make this variable, useful for many applications?
@@ -48,7 +48,7 @@ int		run(dat *data, int start, int lines, int *stp)
 	if (nextstep == 3)
 		printf("last instruction was invalid, pos over program length\n");
 	*stp = steps;
-	return (nextstep);	
+	return (nextstep);
 }
 
 int		step(dat *data, int *ptpos, int lines)
@@ -57,7 +57,7 @@ int		step(dat *data, int *ptpos, int lines)
 
 	int		pos = *ptpos;
 	char	*instruction = data[pos].ins;
-	
+
 	if (pos == lines)
 		return (2);			//program is 1 past last line (DONE).
 	if (pos > lines)
@@ -83,7 +83,7 @@ int		step(dat *data, int *ptpos, int lines)
 void	swap_nop_jmp(dat *data, int line)
 {
 	char	*instruction = data[line].ins;
-	
+
 	if (strcmp(instruction, "jmp") == 0)
 		strcpy(instruction, "nop");
 	else if (strcmp(instruction, "nop") == 0)
@@ -98,7 +98,7 @@ long	checkswaps(dat *data, int lines)
 	int	terminates = 1;
 	int steps;
 	int	*stp = &steps;
-	
+
 	//get amount of cases: nop or jmp
 	while (i < lines)
 	{
@@ -110,7 +110,7 @@ long	checkswaps(dat *data, int lines)
 	i = 0;
 	//find a nop or jmp -> change it -> run (check succes) -> swap back
 	while (cases > 0 && i < lines)
-	{	
+	{
 		while (strcmp(data[i].ins, "acc") == 0)
 			i++;
 		swap_nop_jmp(data, i);
@@ -142,7 +142,7 @@ int		main(int argc, char **argv)
 	int		lines;
 	int		*ptparts;
 	int		parts;			//Parts can be different groups of lines separated by \n or sth.
-	
+
 	ptparts = &parts;
 	lines = getnumberoflines(file, ptparts);
 
@@ -156,10 +156,10 @@ int		main(int argc, char **argv)
 	data = calloc(lines, sizeof(dat));
 	if (data == NULL)
 		printf("Allocation for data array failed");
-		
+
 	printf("Start reading input...\n");
 	getdata(file, lines, data);
-	
+
 	printf("= CHECKS EXTRA ===============================================\n");
 	printf("= PRINT TEST DATA ============================================\n");
 	int	lastprint = 5;
@@ -167,7 +167,7 @@ int		main(int argc, char **argv)
 
 	if (argc > 2)
 		lastprint = atoi(argv[2]);
-	
+
 	while (i < lastprint)
 	{
 		//printf("line %i = %s\n", i, data[i].str);
@@ -210,15 +210,15 @@ int		main(int argc, char **argv)
 int		getnumberoflines(char *file, int *ptparts)
 {
 	FILE	*in_file = fopen(file, "r");
-	
+
 	if (in_file == NULL)
 		printf("File read failed\n");
-	
+
 	char	line[MAXBUF];
 	char	*lpt;
 	int		lines = 0;
 	int		ppfiles = 0;
-	
+
 	while (fgets(line, sizeof(line), in_file) != NULL)
 	{
 		lines++;
@@ -245,11 +245,11 @@ void		getdata(char *file, int lines, struct ds *dat)
 	in_file = fopen(file, "r");
 	if (in_file == NULL)
 		printf("File read failed\n");
-	
+
 	line = 0;
 	while (line < lines && fgets(str, MAXBUF, in_file) != NULL)
 	{
-		//printf("reading: %s", str);	
+		//printf("reading: %s", str);
 		pt = str;
 		strncpy(dat[line].str, str, strchr(str, '\n') - str);
 		strncpy(dat[line].ins, pt, 3);

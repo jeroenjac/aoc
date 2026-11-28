@@ -13,7 +13,7 @@ int main (int argc, char **argv)
 {
 	char	*filename;
 	if (argc < 2)
-	{	
+	{
 		printf("No input\n");
 		return (0);
 	}
@@ -53,7 +53,7 @@ int main (int argc, char **argv)
 	// 11298180591 too low
 	// 3644840513007 too low
 	// 315307856637318172 not correct ?
-	printf("MAX INT          = %lu\n", ULONG_MAX); 
+	printf("MAX INT          = %lu\n", ULONG_MAX);
 
 	return (0);
 }
@@ -62,7 +62,7 @@ unsigned long long calc_line_simple(char *c, int *j)
 {
 	unsigned long long sum = 0;
 	int	i = 0;
-	
+
 	printf("START FUNCTION: i = %i / sum = %lli\n", i, sum);
 //	printf("String[0] = %s", &c[0]);
 //	printf("String[i] = %s", &c[i]);
@@ -99,7 +99,7 @@ unsigned long long	calc(char *c, unsigned long long in, int *j)
 //	printf("i = %i. starting operation %c on term %c\n", *j, operation, term);
 //	printf("String[0] = %s", &c[0]);
 //	printf("String[i] = %s", &c[*j]);
-	
+
 	if (term != '(')
 	{
 //		printf("OP1: * or +\n");

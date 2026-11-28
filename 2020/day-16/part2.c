@@ -48,7 +48,7 @@ int		main(int argc, char **argv)
 	ticket	*tics;
 
 	//int		myticket[20] = {109,101,79,127,71,59,67,61,173,157,163,103,83,97,73,167,53,107,89,131};
-	
+
 	printf("= GET DATA ===================\n");
 	filename = (argc == 1) ? strdup("input.txt") : argv[1];
 	set = calloc(nrules, sizeof(*set));
@@ -60,7 +60,7 @@ int		main(int argc, char **argv)
 
 	readrules(filename, set, 0, nrules - 1);
 	readtickets(filename, tics, 25, 268);
-	
+
 	printf("= TEST PRINT =================\n");
 	printrules(set, 2);
 	printtickets(tics[1], 1, nrules);
@@ -85,7 +85,7 @@ int		main(int argc, char **argv)
 	printmatrix_rule_q_valid(set, nrules);
 	fill_rules_q(set, 20, tics, ntickets);
 	printmatrix_rule_q_valid(set, nrules);
-	
+
 	printf("Testing the find av_q_rule function\n");
 	//set[0].numq = 1;
 	//set[1].numq = 0;
@@ -101,12 +101,12 @@ int		main(int argc, char **argv)
 	//process
 	// 1 - fill first unassigned qnum with lowest available [0-19]
 			// 1a - determine first unassigned [ != 99 ? ]
-			// 1b - find lowest available [0 - 19] 
+			// 1b - find lowest available [0 - 19]
 
 	//init mp with name, rule number?? and valpos (set to 99 as default?)
 	//Create 'driver function'
 		//try rule0.valpos = 1 --> check if there is an error --> if error then increment
-	
+
 	//while loop for X rules. If X becomes 21. Succes (or not)
 	// check undo - back to 99 if failed?
 
@@ -129,7 +129,7 @@ int		main(int argc, char **argv)
 int		fillruleX(rule *set, int ruleX, int nrules, int q)
 {
 	int	qnum = q;
-	
+
 	if (ruleX == 20)
 		return (0);
 	while (is_q_used(set, qnum, nrules) == 1)
@@ -162,7 +162,7 @@ void	fill_rules_q(rule *set, int Xrules, ticket *tics, int numtics)
 			set[rule].numq = q;
 			rule_gives_error = check_rule_alltickets(set[rule], tics, numtics);
 			if (rule_gives_error == 1)
-				set[rule].numqvalid[q] = 4;	
+				set[rule].numqvalid[q] = 4;
 			else
 				set[rule].numqvalid[q] = 0;
 			rule++;
@@ -271,7 +271,7 @@ void	printmatrix_rule_q_valid(rule *set, int nrules)
 void	printmapping(rule *set, int nrules)
 {
 	int i = 0;
-	
+
 	while (i < nrules)
 	{
 		printf("rule for: %-20s >> question %i\n", set[i].name, set[i].numq);
@@ -286,5 +286,5 @@ int		check_val_rule(int value, rule check)
 		return (1);
 	if (value >= check.min2 && value <= check.max2)
 		return (1);
-	return (0);	
+	return (0);
 }

@@ -42,7 +42,7 @@ int		main(void)
 	int		ppfiles;
 	int		*ppnumpt;
 	ppnumpt = &ppfiles;
-	
+
 	lines = getnumberoflines(file, ppnumpt);
 
 	printf("Number of lines: %i\n", lines);
@@ -57,11 +57,11 @@ int		main(void)
 	allpp = calloc(ppfiles, sizeof(pp));
 	if (allpp == NULL)
 		printf("Allocation for pp data array failed");
-	
+
 	//Step 3: Reading file per MAXBUF chars
 	printf("start reading input\n");
-	storedata(file, lines, allpp);	
-	
+	storedata(file, lines, allpp);
+
 	printf("= PRINT TEST DATA ============================================\n");
 	int	i = 31;
 	int	ppe = 31;
@@ -97,9 +97,9 @@ int		main(void)
 	}
 	printf("Number of valid passports: %i\n", totvalid);
 	//251 is too high
-	
+
 	printf("Number of valid passports (pt2): %i\n", totvalid2);
-	
+
 	free(allpp);
 	return (0);
 }
@@ -145,17 +145,17 @@ int		ppval2(pp *file)
 int		valbyr(pp *file)
 {
 	int	num;
-	
+
 	num = atoi(file->byr);
 	if (num >= 1920 && num <= 2002)
 		return 1;
 	return 0;
 }
-	
+
 int		valiyr(pp *file)
 {
 	int	num;
-	
+
 	num = atoi(file->iyr);
 	if (num >= 2010 && num <= 2020)
 		return 1;
@@ -165,7 +165,7 @@ int		valiyr(pp *file)
 int		valeyr(pp *file)
 {
 	int	num;
-	
+
 	num = atoi(file->eyr);
 	if (num >= 2020 && num <= 2030)
 		return 1;
@@ -195,7 +195,7 @@ int		valhcl(pp *file)
 {
 	char	*pt = file->hcl;
 	int		i = 0;
-	
+
 	if (*pt != '#')
 		return 0;
 	pt++;
@@ -231,7 +231,7 @@ int		valecl(pp *file)
 int		valpid(pp *file)
 {
 	char	*pid = file->pid;
-	
+
 	if (strlen(pid) != 9)
 		return 0;
 	while (*pid != '\0')
@@ -246,10 +246,10 @@ int		valpid(pp *file)
 int		getnumberoflines(char *file, int *ppnumpt)
 {
 	FILE	*in_file = fopen(file, "r");
-	
+
 	if (in_file == NULL)
 		printf("File read failed\n");
-	
+
 	char	line[MAXBUF];
 	int		lines = 0;
 	int		ppfiles = 1;
@@ -271,15 +271,15 @@ void		storedata(char *file, int lines, pp *allpp)
 	FILE	*in_file;
 	char	line[MAXBUF];
 	int		i;
-	
-	char	*pt; 
+
+	char	*pt;
 	char	*eod;
 	int		kl = 4;
 
 	in_file = fopen(file, "r");
 	if (in_file == NULL)
 		printf("File read failed\n");
-	
+
 	i = 0;
 	while (fgets(line, MAXBUF, in_file) != NULL)
 	{

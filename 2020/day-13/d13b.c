@@ -128,7 +128,7 @@ int		main(int argc, char **argv)
 	//For multiples of this T, get T' on which other buses should depart
 	//Test if all depart
 	//Check if t0/tL hits tM?
-	
+
 	printf("= END (FREE DATA) ===========================\n");
 	free(schema->busID);
 	free(schema->busPOS);
@@ -141,16 +141,16 @@ int			getsize(char *file)
 	char		str[MAXBUF];
 	int			busIDs = 1;
 	int			i = 0;
-	
+
 	in_file = fopen(file, "r");
 	if (in_file == NULL)
 		printf("File could not be read\n");
-	
+
 	fgets(str, MAXBUF, in_file);
 	bzero(str, MAXBUF);
 	fgets(str, MAXBUF, in_file);
 	while (str[i] != '\0')
-	{	
+	{
 		if (isdigit(str[i]))
 		{
 			busIDs++;
@@ -176,12 +176,12 @@ void	getdata(char *file, struct ds *ret)
 	in_file = fopen(file, "r");
 	if (in_file == NULL)
 		printf("File could not be read\n");
-	
+
 	fgets(str, MAXBUF, in_file);
 	bzero(str, MAXBUF);
 	fgets(str, MAXBUF, in_file);
 	while (str[i] != '\0')
-	{	
+	{
 		while (isdigit(str[i]))
 			i++;
 		if (str[i] == ',')
@@ -212,7 +212,7 @@ void	getdata(char *file, struct ds *ret)
 void	print_test(sched schema)
 {
 	int		i = 0;
-	
+
 	printf("= PRINT INPUT ===============================\n");
 	printf("%i buses & %i with ID\n", schema.buses, schema.busIDs - 1);
 	while (i < schema.busIDs - 1)

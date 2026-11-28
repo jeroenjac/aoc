@@ -13,7 +13,7 @@ int main (int argc, char **argv)
 {
 	char	*filename;
 	if (argc < 2)
-	{	
+	{
 		printf("No input\n");
 		return (0);
 	}
@@ -33,7 +33,7 @@ int main (int argc, char **argv)
 	i = 0;
 	tot = calc_line_simple(pt, &i);
 	printf("Sum of line = %i (chars parsed: %i)\n", tot, i);
-	
+
 	printf("TEST: first digit * 10 = %i\n", 10 * ( pt[0] - '0' ));
 
 	return (0);
@@ -43,7 +43,7 @@ int	calc_line_simple(char *c, int *j)
 {
 	int sum = 0;
 	int	i = *j;
-	
+
 	printf("START FUNCTION: i = %i / sum = %i on %s", i, sum, c);
 
 	while (c[i] != '\n')

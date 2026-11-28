@@ -162,7 +162,7 @@ void	runcycle(gr4 *grid, int run)
 
 	new.simdim = dim;
 	//for every position, calc new state
-	
+
 	alloc_grid(&new);
 
 w = 0;
@@ -189,9 +189,9 @@ while (w < dim)
 }
 
 	//copy new to grid.states
-	
+
 	copy_grid(grid, &new);
-	
+
 	free_grid(&new);
 
 }
@@ -261,7 +261,7 @@ int		check_neighbours_on(gr4 *grid, int w, int z, int y, int x)
 				}
 				sz++;
 			}
-			
+
 		}
 		sw++;
 	}
@@ -392,7 +392,7 @@ while (w < dim)
 		z++;
 	}
 	w++;
-}	
+}
 
 	return (1); //succes
 }
@@ -403,7 +403,7 @@ void	free_grid(gr4 *grid)
 	int	z;
 	int	y;
 	int	dim = grid->simdim;
-	
+
 w = 0;
 while (w < dim)
 {

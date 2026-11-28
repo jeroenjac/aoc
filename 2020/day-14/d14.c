@@ -28,17 +28,17 @@ int	main(int argc, char **argv)
 		printf("Calloc for memory failed\n");
 	if (argc < 2)
 		printf("No input\n");
-	
+
 	inst	*test;
 	int		testsize = 5;
 	test = calloc(testsize, sizeof(inst));
 	if (test == NULL)
 		printf("Calloc for test failed\n");
-	
+
 	//test data
 	test[0].mask = strdup("XXXXXXXXXXXXXXXXXXXXXXXXXXXXX1XXXX0X");
 	test[1].newval = 0;
-	
+
 	//first input data - manual
 	strcpy(test[2].type, "mask");
 	test[2].mask = strdup("0X11XX1X010X01101000X01X011101100000");
@@ -76,7 +76,7 @@ int	main(int argc, char **argv)
 	int		*num_in_bits;
 	int		*mask_result;
 	long	mask_result_to_int;
-	
+
 	mask = strndup("aaaaa", 2);
 	while (fgets(line, sizeof(line), file) != NULL)
 	{
@@ -90,7 +90,7 @@ int	main(int argc, char **argv)
 		else if (pt[1] == 'e')
 		{
 			mempos = atoi(pt + 4);
-			pt = strchr(pt, '=') + 2; 
+			pt = strchr(pt, '=') + 2;
 			num = atoi(pt);
 			printf("Num = %i\n", num);
 			num_in_bits = get_bits(num, 36);
@@ -109,7 +109,7 @@ int	main(int argc, char **argv)
 		bzero(line, 50);
 	}
 	fclose(file);
-	
+
 	long sumsum = 0;
 	mempos = 0;
 	while (mempos < memslots)

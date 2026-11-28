@@ -15,7 +15,7 @@ int		main(void)
 	in_file = fopen(file, "r");
 	if (in_file == NULL)
 		printf("File read failed\n");
-	
+
 	int		n_lines = 0;
 	while (fgets(line, sizeof(line), in_file) != NULL)
 		n_lines++;
@@ -34,7 +34,7 @@ int		main(void)
 	maxc = calloc(n_lines, sizeof(int));
 	if (minc == NULL || maxc == NULL)
 		printf("memory could not be allocated\n");
-	
+
 	printf("allocating char arrays\n");
 	pw = (char **)calloc(n_lines, sizeof(char *));
 	if (pw == NULL)
@@ -129,7 +129,7 @@ int		main(void)
 		i++;
 	}
 	printf("Number of valid pw (pt1) = %i\n", valid);
-	
+
 	//Step 5b: Count and Analyse - pt2
 	cntc = 0;
 	valid = 0;
@@ -149,7 +149,7 @@ int		main(void)
 		i++;
 	}
 	printf("Number of valid pw (pt2)= %i\n", valid);
-	
+
 	//Freeing memory
 	i = 0;
 	while (i < n_lines)

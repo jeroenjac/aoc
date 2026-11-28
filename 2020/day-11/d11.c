@@ -6,7 +6,7 @@
 #include <math.h>
 
 #define	MAXBUF 200
- 
+
 typedef struct	ds
 {
 	char	**seats;
@@ -21,7 +21,7 @@ char **alloc_seat_mem(int rows, int rowlen)
 {
 	char	**ret;
 	int		line = 0;
-	
+
 	ret = calloc(rows + 2, sizeof(char *));
 	if (ret == NULL)
 		printf("Allocation for rows failed\n");
@@ -78,7 +78,7 @@ int		cnt_adj_occ(int posy, int posx, dat datc)
 	int ct = 0;
 	int	y = posy - 1;
 	int x;
-	
+
 	if (posx == 0 || posx == datc.rowlen + 1 || posy == 0 || posy == datc.rows + 1)
 		printf("error input coord for cnt_adj_occ (%i, %i)\n", posy, posx);
 	while (y <= posy + 1)
@@ -142,7 +142,7 @@ int		checkseat(int y, int x, dat dato, dat datn, int pt)
 {
 	char	cur = dato.seats[y][x];
 	char	*update = &datn.seats[y][x];
-	
+
 	if (cur  == '.')
 		return (0);
 	else if (pt == 1 && cur == 'L' && cnt_adj_occ(y, x, dato) == 0)
@@ -183,7 +183,7 @@ int		countseats(dat d, char c)
 	int ct = 0;
 	int	y = 1;
 	int	x;
-	
+
 	while (y <= d.rows)
 	{
 		x = 1;
@@ -207,14 +207,14 @@ int		main(int argc, char **argv)
 	char	*file;
 
 	if (argc > 1)
-		ft = atoi(argv[1]);	
+		ft = atoi(argv[1]);
 	printf("ft = %i\n", ft);
 	if (ft == 1)
 		file = file1;
 	else if (ft == 2)
-		file = file2;	
+		file = file2;
 	else if (ft == 3)
-		file = file3;	
+		file = file3;
 	else
 		file = file0;
 
@@ -236,10 +236,10 @@ int		main(int argc, char **argv)
 
 	printf("Allocating data array...\n");
 	data2.seats = alloc_seat_mem(data2.rows, data2.rowlen);
-	
+
 	printf("Start reading input...\n");
 	getdata(file, data2);
-		
+
 	printf("= CHECKS EXTRA ===============================================\n");
 	printf("= PRINT TEST DATA ============================================\n");
 	int	lastprint = 5;
@@ -247,13 +247,13 @@ int		main(int argc, char **argv)
 		lastprint = lines;
 
 	if (argc > 2)
-		lastprint = atoi(argv[2]);	
+		lastprint = atoi(argv[2]);
 	printf("PRINT AREA (cropped):\n");
 	printgrid(data2.seats, lastprint, data2.rowlen);
 
 	printf("= PT1 ANALYSIS ===============================================\n");
 	dat		data2new;
-	
+
 	data2new.seats = alloc_seat_mem(data2.rows, data2.rowlen);
 	int		rounds = 0;
 	int		updates = 1;
@@ -274,7 +274,7 @@ int		main(int argc, char **argv)
 	}
 	printf("Final seating part 1 (%i rounds):\n", rounds);
 	printgrid(data2new.seats, lastprint, data2.rowlen);
-	
+
 	int	y = 1;
 	int	occ = countseats(data2, '#');
 	printf("Answer part 1 = %i\n", occ);
@@ -308,7 +308,7 @@ int		main(int argc, char **argv)
 	}
 	printf("Final seating part 2 (%i rounds):\n", rounds);
 	printgrid(data2new.seats, lastprint, data2.rowlen);
-	
+
 	occ = countseats(pt2, '#');;
 	printf("Answer part 2 = %i\n", occ);
 	// 2072
@@ -335,16 +335,16 @@ int		main(int argc, char **argv)
 int		getnumberoflines(char *file, int *ptparts, int *maxline)
 {
 	FILE	*in_file = fopen(file, "r");
-	
+
 	if (in_file == NULL)
 		printf("File read failed\n");
-	
+
 	char	line[MAXBUF];
 	char	*lpt;
 	int		lines = 0;
 	int		ppfiles = 0;
 	int		linesize;
-	
+
 	while (fgets(line, sizeof(line), in_file) != NULL)
 	{
 		lines++;

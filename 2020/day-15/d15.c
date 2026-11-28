@@ -36,7 +36,7 @@ int	main(int argc, char **argv)
 	int		*arr;
 	int		ft = 0;
 	int		printlim = (argc > 2) ? atoi(argv[2]) : 5;
-	
+
 	//easy running examples/input
 	ft = (argc > 1) ? atoi(argv[1]) : 0;
 	if (ft == 1)
@@ -55,7 +55,7 @@ int	main(int argc, char **argv)
 		arr = &example7[0];
 	else
 		arr = &input[0];
-	
+
 	printf("= TEST =========================\n");
 
 	//check if int datatype is OK
@@ -65,17 +65,17 @@ int	main(int argc, char **argv)
 
 	pos		*positions;
 	int		*allturns;
-	
+
 	positions = calloc(maxturns + 1, sizeof(*positions));
 	if (positions == NULL)
 		printf("Calloc pos failed");
 	allturns = calloc(maxturns + 1, sizeof(*allturns));
-	
+
 	int		turns = 2020;
 	int		t = 0;
 
 	printarr(arr);
-	
+
 	printf("= PLAY PART1 ===================\n");
 	while (t < turns)
 	{
@@ -94,10 +94,10 @@ int	main(int argc, char **argv)
 	printf("= PLAY PART2 ===================\n");
 	int		turns2target =	30000000;
 	int		turns2 =		30000000;
-	
+
 	printf("turnt = %i\n", turns2target);
 	printf("turns = %i\n", turns2);
-	
+
 	while (t < turns2)
 	{
 		allturns[t] = guess_fast(allturns, t, positions);
@@ -117,7 +117,7 @@ void fillpos(pos *posit, int turn)
 		posit->prev1 = turn;
 		posit->called = 1;
 	}
-	else 
+	else
 	{
 		posit->prev2 = posit->prev1;
 		posit->prev1 = turn;
@@ -130,7 +130,7 @@ int	guess_age(int *tur, int t)
 	int prev1 = t - 1;
 	int	lookfor = tur[prev1];
 	int	prev2 = prev1 - 1;
-	
+
 	while (prev2 >= 0)
 	{
 		if (lookfor == tur[prev2])
@@ -144,17 +144,17 @@ int	guess_fast(int *tur, int t, pos *posit)
 {
 	int prev1 = t - 1;					// calc previous t (1 before this turn)
 	int	lookfor = tur[prev1];			// what is the value there
-	
+
 	if (posit[lookfor].called != 2)	// if not a valid turn (e.g 1st val)
 		return (0);
 	else
 		return (prev1 - posit[lookfor].prev2);
 }
-	
+
 void	printturns(int *tur, int from, int to)
 {
 	int t = from;
-	
+
 	to = (to > maxturns) ? maxturns : to;
 
 	while (t < to)

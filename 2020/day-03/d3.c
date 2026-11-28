@@ -38,19 +38,19 @@ int		main(void)
 	in_file = fopen(file, "r");
 	if (in_file == NULL)
 		printf("File read failed\n");
-	
+
 	int		n_lines = 0;
 	while (fgets(line, sizeof(line), in_file) != NULL)
 		n_lines++;
 	fclose(in_file);
 
 	printf("Number of lines: %i\n", n_lines);
-	
+
 	int xmax = 0;
 	while (line[xmax] != '\n')
 		xmax++;
 	printf("Length of line: %i\n", xmax);
-	
+
 
 	//Step 2: Allocating array
 	char	*field[n_lines];
@@ -117,14 +117,14 @@ int		main(void)
 	//Step 5: Solving
 	printf(">>>>>> Solution (pt 1)\n");
 	printf("Sledge sees %i trees\n", sledge(numfield, field, 1, 3, n_lines, xmax));
-		
+
 	printf(">>>>>> Solution (pt 2)\n");
 	int		right = 1;
 	int		down = 1;
 	int		trees2[5];
 	int		run = 0;
 	int		mv[5][2] = {{1, 1}, {3, 1}, {5, 1}, {7, 1}, {1, 2}};
-	
+
 	while (run < 5)
 	{
 		trees2[run] = sledge(numfield, field, mv[run][1], mv[run][0],\
@@ -140,7 +140,7 @@ int		main(void)
 		run++;
 	}
 	printf("Final answer = %li\n", answer);
-	
+
 	//printf(">>>>>> DEBUG\n");
 	//printrawdata(field, n_lines, xmax);
 	//printnumfield(numfield, n_lines, xmax);

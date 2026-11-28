@@ -44,7 +44,7 @@ int		main(int argc, char **argv)
 	get_meta(filename, &grid, 6);
 	printf("Grid dimension = %i\n", grid.dimension);
 	printf("Grid on / off  = %c / %c\n", grid.on, grid.off);
-	
+
 	printf("Alloc for grid %s\n", (alloc_grid(&grid) == 1) ? "worked" : "failed");
 
 	readinput(filename, &grid);
@@ -70,7 +70,7 @@ int		main(int argc, char **argv)
 	copy_grid(&new, &grid);
 	printlayer(new, try_z);
 	free_grid(&new);
-*/	
+*/
 	printf("Print, run 6 cycles, print again\n");
 	printlayer(grid, try_z - 1);
 	printlayer(grid, try_z);
@@ -105,7 +105,7 @@ int		main(int argc, char **argv)
 	printlayer(grid, try_z + 5);
 
 	printf("After 6 cycles, there are %i active cubes\n", sum_grid(grid));
-	
+
 	free_grid(&grid);
 
 	return (1);
@@ -354,7 +354,7 @@ int		alloc_grid(gr *grid)
 			y++;
 		}
 		z++;
-	}	
+	}
 	return (1); //succes
 }
 
@@ -363,7 +363,7 @@ void	free_grid(gr *grid)
 	int	z;
 	int	y;
 	int	dim = grid->simdim;
-	
+
 	z = 0;
 	while (z < dim)
 	{

@@ -7,7 +7,7 @@ int		main()
 	FILE	*ptr = fopen("input.txt","r");
 	int		earliest_departure;
 	int		buses = 1;
-	
+
 	if (ptr == NULL)
 	{
 		printf("Can not read file");
@@ -27,6 +27,6 @@ int		main()
 	{
 		printf("dep = %i\n", earliest_departure);
 	}
-*/	
+*/
 	return (0);
 }

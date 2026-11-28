@@ -7,7 +7,7 @@
 #include <limits.h>
 
 #define	MAXBUF 200
- 
+
 typedef struct	ds
 {
 	long 	num;
@@ -100,7 +100,7 @@ long	part2(dat *numss, int oddnum, int lines)
 	range = calloc(end - begin + 1, sizeof(long));
 	if (range == NULL)
 		printf ("Malloc for num range failed\n");
-	
+
 	int		io = begin;
 	int		in = 0;
 	while (io <= end)
@@ -109,12 +109,12 @@ long	part2(dat *numss, int oddnum, int lines)
 		io++;
 		in++;
 	}
-	
+
 	//return min + max in range
 	long	min = findmin(range, end - begin + 1);
 	long	max = findmax(range, end - begin + 1);
 	free(range);
-	
+
 	return (min + max);
 }
 
@@ -169,7 +169,7 @@ int		main(int argc, char **argv)
 	int		*ptparts;
 	int		parts;
 	ptparts = &parts;
-	
+
 	printf("INT MAX = %i\n", INT_MAX);
 	printf("LONG MAX = %li\n", LONG_MAX);
 	lines = getnumberoflines(file, ptparts);
@@ -184,18 +184,18 @@ int		main(int argc, char **argv)
 	numss = calloc(lines, sizeof(dat));
 	if (numss== NULL)
 		printf("Allocation for data array failed");
-		
+
 	//Step 3: Reading file per MAXBUF chars
 	printf("Start reading input...\n");
 	getdata(file, lines, numss);
-	
+
 	printf("= CHECKS EXTRA ===============================================\n");
 	printf("= PRINT TEST DATA ============================================\n");
 	int	lastprint = 5;
 
 	if (argc > 2)
 		lastprint = atoi(argv[2]);
-	
+
 	int i = 0;
 	while (i < lastprint)
 	{
@@ -211,18 +211,18 @@ int		main(int argc, char **argv)
 		pream = 25;
 	if (ft == 1)
 		pream = 5;
-	
+
 	firstoddnum = findoddnum(numss, lines, pream);
 	printf("Answer part 1 = %li\n", firstoddnum);
-	// 18272118		
-	
+	// 18272118
+
 	printf("= PT2 ANALYSIS ===============================================\n");
 	long	sumof2 = 0;
 
 	sumof2 = part2(numss, firstoddnum, lines);
 	printf("Answer part 2 = %li\n", sumof2);
 	// 2186361
-	
+
 	free(numss);
 	printf("= END =======================================================\n");
 	return (0);
@@ -236,15 +236,15 @@ int		main(int argc, char **argv)
 int		getnumberoflines(char *file, int *ptparts)
 {
 	FILE	*in_file = fopen(file, "r");
-	
+
 	if (in_file == NULL)
 		printf("File read failed\n");
-	
+
 	char	line[MAXBUF];
 	char	*lpt;
 	int		lines = 0;
 	int		ppfiles = 0;
-	
+
 	while (fgets(line, sizeof(line), in_file) != NULL)
 	{
 		lines++;
@@ -272,7 +272,7 @@ void		getdata(char *file, int lines, struct ds *dat)
 	in_file = fopen(file, "r");
 	if (in_file == NULL)
 		printf("File read failed\n");
-	
+
 	i = 0;
 	while (fgets(line, MAXBUF, in_file) != NULL)
 	{

@@ -30,7 +30,7 @@ int		main(void)
 	int		parts;
 	int		*ptparts;
 	ptparts = &parts;
-	
+
 	lines = getnumberoflines(file, ptparts);
 
 	printf("Number of lines: %i\n", lines);
@@ -90,9 +90,9 @@ int		main(void)
 		}
 		i++;
 	}
-	
+
 	printf("Answer part 1 = %li\n", num_q_min1x_yes);
-	
+
 	printf("= PT2 ANALYSIS ===============================================\n");
 	//Calc number of questions all "y", per group
 	long	num_q_all_yes = 0;
@@ -107,7 +107,7 @@ int		main(void)
 		}
 		i++;
 	}
-	
+
 	printf("Answer part 2 = %li\n", num_q_all_yes);
 
 	printf("= END =======================================================\n");
@@ -123,10 +123,10 @@ int		main(void)
 int		getnumberoflines(char *file, int *ptparts)
 {
 	FILE	*in_file = fopen(file, "r");
-	
+
 	if (in_file == NULL)
 		printf("File read failed\n");
-	
+
 	char	line[MAXBUF];
 	int		lines = 0;
 	int		ppfiles = 1;
@@ -153,7 +153,7 @@ void		storedata(char *file, int lines, struct ds *dat)
 	in_file = fopen(file, "r");
 	if (in_file == NULL)
 		printf("File read failed\n");
-	
+
 	i = 0;
 	initqall(&dat[i]);
 	qnum = -1;
@@ -183,7 +183,7 @@ void		storedata(char *file, int lines, struct ds *dat)
 void		checkqs(char *ptl, group *gr)
 {
 	char	q = 'a';
-	
+
 	while (*ptl != '\n')
 	{
 		while (q <= 'z')
@@ -199,7 +199,7 @@ void		checkqs(char *ptl, group *gr)
 void		initqall(group *gr)
 {
 	char	q = 'a';
-	
+
 	while (q <= 'z')
 	{
 		gr->q_all[q - 'a'] = 1;

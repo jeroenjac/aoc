@@ -51,10 +51,10 @@ int		getdata(char *file, struct ds *dat)
 	in_file = fopen(file, "r");
 	if (in_file == NULL)
 		printf("File could not be read\n");
-	
+
 	while (fgets(str, MAXBUF, in_file != NULL))
 	{
-		return (1);		
+		return (1);
 	}
 }
 */

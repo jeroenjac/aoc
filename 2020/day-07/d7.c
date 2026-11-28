@@ -6,7 +6,7 @@
 #include <math.h>
 
 #define	MAXBUF 200
- 
+
 typedef struct	ds
 {
 	char	col[40];
@@ -97,12 +97,12 @@ int		main(int argc, char **argv)
 	int		parts;
 	int		*ptparts;
 	ptparts = &parts;
-	
+
 	lines = getnumberoflines(file, ptparts);
 
 	//Checks TBD / DONE:
 	// 1 - does every line has one 'rule', e.g. not "a contain b contain c"? YES
-	// 2 - does every line represent a unique color, e.g. not two lines "a contain DEF" 
+	// 2 - does every line represent a unique color, e.g. not two lines "a contain DEF"
 	//		"a contain IJK"? YES
 	// 3 - are there similar colors, like "blue" and "pale blue"?
 	//		NOT APPLICABLE - EXTENSIVE CHECK 2.
@@ -117,13 +117,13 @@ int		main(int argc, char **argv)
 	colorlines = calloc(lines, sizeof(color));
 	if (colorlines == NULL)
 		printf("Allocation for data array failed");
-		
+
 	//Step 3: Reading file per MAXBUF chars
 	printf("Start reading input...\n");
 	storedata(file, lines, colorlines);
 	printf("Enriching data...\n");
 	filldata(lines, colorlines);
-	
+
 	printf("= CHECKS EXTRA ===============================================\n");
 	int	i = 0, j = 0;
 	int	db = 0;
@@ -147,9 +147,9 @@ int		main(int argc, char **argv)
 
 	if (argc > 2)
 		lastprint = atoi(argv[2]);
-	
+
 	int		goldID = getcolid("shiny gold", colorlines, lines);
-	
+
 	//Validate if reading data is succes
 	i = 0;
 	while (i < lastprint)
@@ -183,7 +183,7 @@ int		main(int argc, char **argv)
 
 	int		bagswithgold = 0;
 	int		goldIDt = getcolid("shiny gold", colorlines, lines);
-	
+
 	i = 0;
 	while (i < lines)
 	{
@@ -193,9 +193,9 @@ int		main(int argc, char **argv)
 	printf("Answer part 1 = %i\n", bagswithgold);
 	//Not 6;
 	//But 335.
-	
+
 	printf("= PT2 ANALYSIS ===============================================\n");
-	
+
 	long long		bagsingold = 0;
 
 	bagsingold = countGbags(colorlines, goldID);
@@ -215,15 +215,15 @@ int		main(int argc, char **argv)
 int		getnumberoflines(char *file, int *ptparts)
 {
 	FILE	*in_file = fopen(file, "r");
-	
+
 	if (in_file == NULL)
 		printf("File read failed\n");
-	
+
 	char	line[MAXBUF];
 	char	*lpt;
 	int		lines = 0;
 	int		ppfiles = 0;
-	
+
 	while (fgets(line, sizeof(line), in_file) != NULL)
 	{
 		lines++;
@@ -251,7 +251,7 @@ void		storedata(char *file, int lines, struct ds *dat)
 	in_file = fopen(file, "r");
 	if (in_file == NULL)
 		printf("File read failed\n");
-	
+
 	i = 0;
 	while (fgets(line, MAXBUF, in_file) != NULL)
 	{
@@ -283,7 +283,7 @@ void		storedata(char *file, int lines, struct ds *dat)
 				}
 			}
 		}
-		
+
 		i++;
 	}
 	fclose(in_file);
@@ -296,14 +296,14 @@ void	filldata(int lines, struct ds *dat)
 	char	*pt, *end;
 	char	newcolor[40];
 	int		i, colID, bagN;
-		
+
 	i = 0;
 	//Replace with get from dat
 	while (i < lines)
 	{
 		colID = 707;
 		bagN = 0;
-		dat[i].bagIDs[bagN] = colID;		//Init to ColID (707 - PLANE :) ) 
+		dat[i].bagIDs[bagN] = colID;		//Init to ColID (707 - PLANE :) )
 		pt = dat[i].cont;
 		//dat[i].csg = 0;		//Initializing CSG - not needed?
 		while (*pt != '\0')
@@ -322,7 +322,7 @@ void	filldata(int lines, struct ds *dat)
 				printf("Bag %s NOT FOUND in index (%i)\n", newcolor, colID);
 			pt = end + 1;
 		}
-		dat[i].bagIDs[bagN] = 707;		//Init to ColID (707 - PLANE :) ) 
+		dat[i].bagIDs[bagN] = 707;		//Init to ColID (707 - PLANE :) )
 		i++;
 	}
 }

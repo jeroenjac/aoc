@@ -2,7 +2,7 @@ good old xls 'cheating':
 https://docs.google.com/spreadsheets/d/13xkaJQV_asWOkXS1iJnxAKUeKZmtVGFkuv5O--xmj54/edit?usp=sharing
 
 would be relatively ok to code this, e.g.;
-- sort the input & determine max; 
+- sort the input & determine max;
 	- validate diff between 2 adapters
 		- >3 not possible
 		- 0 not possible

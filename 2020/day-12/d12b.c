@@ -18,7 +18,7 @@
 #include <math.h>
 
 #define	MAXBUF 30
- 
+
 typedef struct	ds
 {
 	char	str[MAXBUF];
@@ -66,7 +66,7 @@ int		main(int argc, char **argv)
 	data2[0].wpx = 10;
 	data2[0].wpy = 1;
 	getdata(file, lines, data2 + 1);
-	
+
 	printf("= CHECKS EXTRA ===============================================\n");
 	printf("= PRINT TEST DATA ============================================\n");
 	int	lastprint = 5;
@@ -74,7 +74,7 @@ int		main(int argc, char **argv)
 
 	if (argc > 2)
 		lastprint = atoi(argv[2]);
-	
+
 	printf("= PRINT TEST DATA (PT2) ======================================\n");
 	i = 0;
 	while (i < lastprint)
@@ -85,14 +85,14 @@ int		main(int argc, char **argv)
 	}
 
 	printf("= PT2 ANALYSIS ===============================================\n");
-	int		a2 = 0;	
+	int		a2 = 0;
 
 	int fin_x = data2[lines].x;
 	int fin_y = data2[lines].y;
 	a2 += (fin_x > 0) ? fin_x : -fin_x;
 	a2 += (fin_y > 0) ? fin_y : -fin_y;
 	printf("Answer part 2 = %i\n", a2);
-	
+
 	//Freeing data
 	free(data2);
 	printf("= END ========================================================\n");
@@ -108,10 +108,10 @@ int		main(int argc, char **argv)
 int		getmeta(char *file, int *ptmaxline)
 {
 	FILE	*in_file = fopen(file, "r");
-	
+
 	if (in_file == NULL)
 		printf("File read failed\n");
-	
+
 	char	line[MAXBUF];
 	char	*lpt;
 	int		lines = 0;
@@ -147,7 +147,7 @@ step	rotate_wp(step leg)
 	int		wpx0 = leg.wpx;
 	int		wpy0 = leg.wpy;
 	step	ret = leg;
-	int		rot;	
+	int		rot;
 	int		cosZ;
 	int		sinZ;
 
@@ -163,7 +163,7 @@ step	rotate_wp(step leg)
 		cosZ = 0;
 		sinZ = (rot % 360 == 90) ? -1 : 1;
 	}
-	
+
 	ret.wpx = wpx0 * cosZ - wpy0 * sinZ;
 	ret.wpy = wpx0 * sinZ + wpy0 * cosZ;
 
@@ -175,7 +175,7 @@ step	move_wp(step leg)
 	char	dir = leg.str[0];
 	int		steps = leg.val;
 	step	ret = leg;
-	
+
 	if (dir == 'E' || dir == 'W')
 		ret.wpx += (dir == 'E') ? steps : -steps;
 	else if (dir == 'N' || dir == 'S')
@@ -195,9 +195,9 @@ void		getdata(char *file, int lines, struct ds *dat)
 	in_file = fopen(file, "r");
 	if (in_file == NULL)
 		printf("File read failed\n");
-	
+
 	while (line < lines && fgets(str, MAXBUF, in_file) != NULL)
-	{	
+	{
 		//printf("reading: %s", str);
 		dat[line] = dat[line - 1];								// initialize step N = step N - 1;
 		bzero(dat[line].str, 3);								// remove old bytes from str
