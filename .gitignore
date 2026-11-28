@@ -1,7 +1,33 @@
+# python
 .venv/
 __pycache__/
 *.pyc
-**.DS_Store
 
-# Advent of Code persoonlijke puzzelinput
-input.txt
+# macOS
+.DS_Store
+
+# Advent of Code personal puzzle inputs
+**/input*.txt
+
+# C/C++ build files
+*.o
+*.ko
+*.obj
+*.elf
+*.a
+*.lib
+*.la
+*.lo
+*.dll
+*.so
+*.dylib
+*.exe
+*.out
+*.d
+*.gch
+*.pch
+*.dSYM/
+*.su
+*.idb
+*.pdb
+*.swp
