@@ -230,8 +230,124 @@ def count_location_ids_meet_in_middle(
     return count
 
 
+# --- Part Two, numpy-accelerated -----------------------------------------
+#
+# Same algorithm as count_location_ids_meet_in_middle above (read that one
+# first - this is the same idea, just with every piece's (lo, hi, sign,
+# offset) stored as one column of a numpy array instead of as a Python
+# tuple, so a whole instruction is applied to millions of pieces at once
+# instead of one Python-level function call per piece. That is the only
+# reason this version exists: on the real input, pure-Python tuples make
+# this too slow to finish in a reasonable time.
+#
+# +-inf bounds are represented as a concrete, very large sentinel rather
+# than None, since numpy arrays need a uniform numeric dtype. The puzzle's
+# numbers never get remotely close to that magnitude, so ordinary integer
+# comparisons against the sentinel behave exactly like "unbounded" would.
+
+_NEG_INF = -(1 << 62)
+_POS_INF = 1 << 62
+
+
+def _apply_instruction_numpy(lo, hi, sign, offset, instruction: tuple):
+    kind, x, condition = instruction
+    if kind == "add":
+        new_sign, new_offset = sign, offset + x
+    else:
+        new_sign, new_offset = -sign, x - offset
+
+    if condition is None:
+        return lo, hi, new_sign, new_offset
+
+    comparator, y = condition
+    # Same threshold-on-x derivation as _split_piece, vectorised: flip the
+    # comparator direction on the pieces where sign is currently -1.
+    threshold = np.where(sign == 1, y - offset, offset - y)
+    flipped = sign == -1
+    wants_less = comparator == "<"
+    satisfied_is_less = np.where(flipped, not wants_less, wants_less)
+
+    sat_lo = np.maximum(np.where(satisfied_is_less, lo, threshold + 1), lo)
+    sat_hi = np.minimum(np.where(satisfied_is_less, threshold - 1, hi), hi)
+    unsat_lo = np.maximum(np.where(satisfied_is_less, threshold, lo), lo)
+    unsat_hi = np.minimum(np.where(satisfied_is_less, hi, threshold), hi)
+
+    sat_valid = sat_lo <= sat_hi
+    unsat_valid = unsat_lo <= unsat_hi
+
+    new_lo = np.concatenate([sat_lo[sat_valid], unsat_lo[unsat_valid]])
+    new_hi = np.concatenate([sat_hi[sat_valid], unsat_hi[unsat_valid]])
+    new_sign = np.concatenate([new_sign[sat_valid], sign[unsat_valid]])
+    new_offset = np.concatenate([new_offset[sat_valid], offset[unsat_valid]])
+    return new_lo, new_hi, new_sign, new_offset
+
+
+def _identity_piece_arrays():
+    return (
+        np.array([_NEG_INF], dtype=np.int64),
+        np.array([_POS_INF], dtype=np.int64),
+        np.array([1], dtype=np.int64),
+        np.array([0], dtype=np.int64),
+    )
+
+
+def _forward_pieces_numpy(lines: list[str]):
+    lo, hi, sign, offset = _identity_piece_arrays()
+    for line in lines:
+        lo, hi, sign, offset = _apply_instruction_numpy(
+            lo, hi, sign, offset, parse_instruction(line)
+        )
+    return lo, hi, sign, offset
+
+
+def count_location_ids_numpy(
+    lines: list[str], target: int = ITEM_NUMBER, prefix_cap: int = 20_000_000
+) -> int:
+    """Meet-in-the-middle count, scaled up with numpy for real puzzle input.
+
+    The split point is chosen adaptively: grow the prefix instruction by
+    instruction until either it has more than prefix_cap pieces or it
+    covers half the program, whichever comes first. That keeps the prefix
+    bounded without needing to know in advance how fast a given program's
+    piece count grows.
+    """
+    split = len(lines)
+    lo, hi, sign, offset = _identity_piece_arrays()
+    for i, line in enumerate(lines):
+        lo, hi, sign, offset = _apply_instruction_numpy(
+            lo, hi, sign, offset, parse_instruction(line)
+        )
+        if len(lo) > prefix_cap or i >= len(lines) // 2:
+            split = i + 1
+            break
+    prefix_lo, prefix_hi, prefix_sign, prefix_offset = lo, hi, sign, offset
+    suffix_lo, suffix_hi, suffix_sign, suffix_offset = _forward_pieces_numpy(lines[split:])
+
+    a = prefix_sign * prefix_lo + prefix_offset
+    b = prefix_sign * prefix_hi + prefix_offset
+    range_lo, range_hi = np.minimum(a, b), np.maximum(a, b)
+
+    # Sweep-line coverage count, vectorised: a +1 event where each prefix
+    # range starts, a -1 event just past where it ends: the running total
+    # at any point is how many ranges cover it.
+    starts, ends = range_lo, range_hi + 1
+    positions = np.concatenate([starts, ends])
+    deltas = np.concatenate([np.ones_like(starts), -np.ones_like(ends)])
+    order = np.argsort(positions, kind="stable")
+    sorted_positions = positions[order]
+    cumulative = np.cumsum(deltas[order])
+
+    required = (target - suffix_offset) * suffix_sign
+    reachable = (required >= suffix_lo) & (required <= suffix_hi)
+    required = required[reachable]
+
+    index = np.searchsorted(sorted_positions, required, side="right") - 1
+    coverage = np.where(index >= 0, cumulative[index], 0)
+    return int(coverage.sum())
+
+
 def solve_part2(lines: list[str]) -> int:
-    return count_location_ids_meet_in_middle(lines)
+    return count_location_ids_numpy(lines)
 
 
 def main() -> None:

@@ -10,6 +10,7 @@ from check_input import read_lines  # noqa: E402
 from solution import (  # noqa: E402
     apply_instruction,
     count_location_ids,
+    count_location_ids_numpy,
     parse_instruction,
     run_program,
     solve_part1,
@@ -91,6 +92,22 @@ class TestSolution(unittest.TestCase):
         for location_id in EXAMPLE_LOCATION_IDS:
             self.assertEqual(run_program(lines, location_id), 2026)
         self.assertEqual(count_location_ids(lines), len(EXAMPLE_LOCATION_IDS))
+
+    def test_example_part2_numpy_matches_pure_python(self):
+        # The numpy-accelerated path is only needed for the real (huge)
+        # input, but it must agree with the plain version on the example.
+        lines = read_lines(HERE / "test_input.txt")
+        self.assertEqual(count_location_ids_numpy(lines), len(EXAMPLE_LOCATION_IDS))
+
+    def test_numpy_split_point_does_not_change_the_answer(self):
+        # The adaptive split is a performance detail, not something that
+        # should affect correctness: forcing an early split should give the
+        # same count as the default (prefix_cap large enough to not kick in
+        # on this short example, so only the "half the program" rule
+        # applies there).
+        lines = read_lines(HERE / "test_input.txt")
+        forced_small_prefix = count_location_ids_numpy(lines, prefix_cap=1)
+        self.assertEqual(forced_small_prefix, len(EXAMPLE_LOCATION_IDS))
 
 
 if __name__ == "__main__":
